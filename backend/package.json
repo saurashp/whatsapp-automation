@@ -1,7 +1,7 @@
 {
   "name": "whatsapp-automation-backend",
   "version": "1.0.0",
-  "description": "WhatsApp Automation & CRM Messaging Service (Task FS-C)",
+  "description": "WhatsApp Automation & CRM Messaging Service",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

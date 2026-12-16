@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSimulator }) => {
               WA
             </div>
             <div>
-              <span className="font-semibold text-white tracking-tight">4ARKS CRM</span>
+              <span className="font-semibold text-white tracking-tight">WhatsApp CRM</span>
               <span className="hidden sm:inline-block ml-2 text-xs text-slate-400">
                 WhatsApp Automation
               </span>

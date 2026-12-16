@@ -47,7 +47,7 @@ export const LoginPage: React.FC = () => {
           <div className="mx-auto h-12 w-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-lg">
             WA
           </div>
-          <h1 className="text-xl font-bold text-white">4ARKS WhatsApp CRM</h1>
+          <h1 className="text-xl font-bold text-white">WhatsApp CRM</h1>
           <p className="text-xs text-slate-400">
             Sign in as Owner or Staff to manage templates, campaigns &amp; logs
           </p>
