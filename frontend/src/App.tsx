@@ -8,6 +8,7 @@ import { ContactsPage } from './pages/ContactsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { SendMessagePage } from './pages/SendMessagePage';
+import { TeamPage } from './pages/TeamPage';
 import { TemplatesPage } from './pages/TemplatesPage';
 
 const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -64,6 +65,16 @@ export function App() {
               <ProtectedRoute>
                 <AppLayout>
                   <ContactsPage />
+                </AppLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/team"
+            element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <TeamPage />
                 </AppLayout>
               </ProtectedRoute>
             }

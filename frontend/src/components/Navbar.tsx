@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LogOut, MessageSquare, Send, FileText, Users, Webhook } from 'lucide-react';
+import { LogOut, MessageSquare, Send, FileText, Users, Webhook, Shield } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface NavbarProps {
@@ -56,6 +56,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSimulator }) => {
               <Users className="w-4 h-4" />
               Contacts
             </NavLink>
+            {isOwner && (
+              <NavLink to="/team" className={navLinkClass}>
+                <Shield className="w-4 h-4" />
+                Team
+              </NavLink>
+            )}
           </nav>
         </div>
 

@@ -8,6 +8,7 @@ import authRoutes from './modules/auth/auth.routes';
 import contactRoutes from './modules/contacts/contact.routes';
 import messageRoutes from './modules/messages/message.routes';
 import templateRoutes from './modules/templates/template.routes';
+import userRoutes from './modules/users/user.routes';
 import webhookRoutes from './modules/webhooks/webhook.routes';
 import { getWhatsAppProvider } from './providers/provider.factory';
 
@@ -45,6 +46,7 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/contacts', contactRoutes);
 app.use('/api/templates', templateRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/webhooks', webhookRoutes);
 
