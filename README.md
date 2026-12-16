@@ -1,6 +1,6 @@
 # WhatsApp Automation & CRM Messaging Service
 
-A provider-agnostic WhatsApp messaging microservice and dark-mode CRM dashboard supporting templated single & bulk outbound messaging, PostgreSQL-backed rate-limited queuing with exponential backoff retries, future message scheduling, inbound webhook handling (`STOP` opt-outs & `FEES` keyword auto-replies), role-based access control (`OWNER` vs `STAFF`), and a built-in **Live Webhook Simulator** drawer.
+A provider-agnostic WhatsApp messaging microservice and dark-mode CRM dashboard built with **React, TypeScript, Express, and PostgreSQL (Prisma)**. Supports templated single & bulk outbound messaging, PostgreSQL-backed rate-limited queuing with exponential backoff retries, future message scheduling, inbound webhook handling (`STOP` opt-outs & `FEES` keyword auto-replies), role-based access control (`OWNER` vs `STAFF`), team access management, and a built-in **Live Webhook Simulator** drawer.
 
 ---
 
@@ -69,7 +69,7 @@ Frontend starts on `http://localhost:5173`.
 
 | Role | Email | Password | Permissions |
 | :--- | :--- | :--- | :--- |
-| **OWNER** | `owner@demo.com` | `owner123` | Full access (templates, contacts CRUD/opt-in, send, schedule, logs) |
+| **OWNER** | `owner@demo.com` | `owner123` | Full access (templates, contacts CRUD/opt-in, team/role management, send, schedule, logs) |
 | **STAFF** | `staff@demo.com` | `staff123` | View logs/contacts/templates, send & schedule messages |
 
 ### Seeded Edge-Case Contacts
@@ -78,13 +78,41 @@ Frontend starts on `http://localhost:5173`.
 
 ---
 
+## API Endpoints
+
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Public | Returns DB connection status & active provider (`mock` \| `meta`) |
+| `POST` | `/api/auth/login` | Public | Authenticates user and returns JWT + role |
+| `GET` | `/api/auth/me` | All | Returns current authenticated user profile |
+| `GET` | `/api/templates` | All | Lists all message templates |
+| `POST` | `/api/templates` | `OWNER` | Creates template & auto-extracts `{{variables}}` |
+| `DELETE` | `/api/templates/:id` | `OWNER` | Deletes template |
+| `GET` | `/api/contacts` | All | Lists contacts with opt-out & pending fee info |
+| `POST` | `/api/contacts` | `OWNER` | Creates a new contact (E.164 validated) |
+| `PATCH` | `/api/contacts/:id` | `OWNER` | Updates contact name, phone, or pending fee |
+| `DELETE` | `/api/contacts/:id` | `OWNER` | Deletes contact and associated message history |
+| `PATCH` | `/api/contacts/:id/opt-in` | `OWNER` | Re-enables an opted-out contact |
+| `GET` | `/api/users` | `OWNER` | Lists all team accounts |
+| `POST` | `/api/users` | `OWNER` | Creates a new `STAFF` or `OWNER` account |
+| `PATCH` | `/api/users/:id/role` | `OWNER` | Promotes/demotes user role (`OWNER` ↔ `STAFF`) |
+| `DELETE` | `/api/users/:id` | `OWNER` | Revokes user access and deletes account |
+| `POST` | `/api/messages/send` | All | Queues single or bulk CSV messages (immediate or scheduled) |
+| `PATCH` | `/api/messages/:id/cancel` | All | Cancels a pending scheduled message |
+| `GET` | `/api/messages` | All | Paginated, filterable message log |
+| `GET` | `/api/webhooks/whatsapp` | Public | Meta Cloud API webhook verification handshake |
+| `POST` | `/api/webhooks/whatsapp` | Public | Handles inbound replies (`STOP`, `FEES`) & delivery receipts |
+
+---
+
 ## Core Features
 
-- **Template Management (`FR-1`)**: `{{variable}}` auto-extraction, duplicate name/empty body rejection, `OWNER`-only create/delete.
-- **Outbound Sending & Reliability (`FR-2`)**: Single & CSV bulk send (with per-row error isolation), live WhatsApp bubble preview, `CONTACT_OPTED_OUT` enforcement, 5 msg/sec token-bucket rate limiter, 3x exponential backoff retries (`2s → 4s → 8s`), and idempotency (UUID key + 60s window).
-- **Message Scheduling (`FR-3`)**: Future timestamp scheduling, 10s `FOR UPDATE SKIP LOCKED` scheduler worker, and cancellation for pending `QUEUED` messages.
-- **Inbound Webhooks & Auto-Reply (`FR-4`)**: `GET`/`POST /api/webhooks/whatsapp` with Meta challenge verification, `STOP` opt-out + auto-cancellation of pending scheduled messages, `FEES` auto-reply with `pending_fee` balance, and `SENT → DELIVERED / FAILED` status updates.
-- **Message Logs, Contacts CRM & Simulator (`FR-5`)**: Auto-polling (5s) paginated & filterable dashboard, Owner-gated Contact Add/Edit/Delete/Opt-In, and built-in **Webhook Simulator** drawer.
+- **Template Management**: `{{variable}}` auto-extraction, duplicate name/empty body rejection, `OWNER`-only create/delete.
+- **Outbound Sending & Reliability**: Single & CSV bulk send (with per-row error isolation), live WhatsApp bubble preview, `CONTACT_OPTED_OUT` enforcement, 5 msg/sec token-bucket rate limiter, 3x exponential backoff retries (`2s → 4s → 8s`), and idempotency (UUID key + 60s window).
+- **Message Scheduling**: Future timestamp scheduling, 10s `FOR UPDATE SKIP LOCKED` scheduler worker, and cancellation for pending `QUEUED` messages.
+- **Inbound Webhooks & Auto-Reply**: `GET`/`POST /api/webhooks/whatsapp` with Meta challenge verification, `STOP` opt-out + auto-cancellation of pending scheduled messages, `FEES` auto-reply with `pending_fee` balance, and `SENT → DELIVERED / FAILED` status updates.
+- **Contacts CRM & Team Access Control**: Full Owner-gated Contacts CRUD + Opt-In recovery, plus a Team management panel to create new Staff/Owner IDs, switch roles, or revoke access.
+- **Message Logs & Simulator**: Auto-polling (5s) paginated & filterable dashboard + built-in **Webhook Simulator** drawer.
 
 ### Future Improvements
 - Verify Meta webhook `X-Hub-Signature-256` HMAC signatures in production mode.
