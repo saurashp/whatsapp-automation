@@ -364,7 +364,7 @@ export const SendMessagePage: React.FC = () => {
               type="datetime-local"
               value={scheduledFor}
               onChange={(e) => setScheduledFor(e.target.value)}
-              className="w-full sm:w-auto rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+              className="w-full sm:w-auto rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white [color-scheme:dark] focus:outline-none focus:border-emerald-500"
             />
           </div>
 
